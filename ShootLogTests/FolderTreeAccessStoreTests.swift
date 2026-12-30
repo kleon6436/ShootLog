@@ -7,7 +7,7 @@ import Testing
 struct FolderTreeAccessStoreTests {
 
     private func withStore(_ body: (FolderTreeAccessStore, UserDefaults) throws -> Void) throws {
-        let suiteName = "FolderTreeAccessStoreTests-\(UUID().uuidString)"
+        let suiteName = TestDefaultsSuite.name("FolderTreeAccessStoreTests")
         let defaults = try #require(UserDefaults(suiteName: suiteName))
         defer { defaults.removePersistentDomain(forName: suiteName) }
         try body(FolderTreeAccessStore(defaults: defaults), defaults)

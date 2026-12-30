@@ -210,6 +210,7 @@
 		D28DB6E2AD582B366940AA5B /* EditablePhotoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84404E85187227393FC4CA60 /* EditablePhotoView.swift */; };
 		D3F5DB38B7562B1592B932FE /* MaskRasterResolvingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF5D33B14E49023182B7C27 /* MaskRasterResolvingTests.swift */; };
 		D8FC68D0E70E3CDDCF187D1D /* LRUCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14B8DCE766996BFE2053BC42 /* LRUCache.swift */; };
+		D99A972F4C7E01B15CFEEA39 /* TestDefaultsSuite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16A3AEDF542BB6E821D9D333 /* TestDefaultsSuite.swift */; };
 		DA4D0DF31B3247533A360159 /* UpscaleOutputDestinationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9FFCCED2E889F08B17BD94 /* UpscaleOutputDestinationTests.swift */; };
 		DA61F4E02AF42518DB1F043E /* MaskGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766651F6D8B6ED6B5291452B /* MaskGeometry.swift */; };
 		DAE49E4A400289322B78C002 /* AISubjectCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5D80CEF61F49054B2ADC30B /* AISubjectCategory.swift */; };
@@ -291,6 +292,7 @@
 		15701FEDFCB710065086A12C /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = InfoPlist.strings; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		165E9C3920BA8F29199AF933 /* DevelopViewModelCompareTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevelopViewModelCompareTests.swift; sourceTree = "<group>"; };
 		166A6F4A3ED261B27492D9D4 /* ExternalAppProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalAppProtocol.swift; sourceTree = "<group>"; };
+		16A3AEDF542BB6E821D9D333 /* TestDefaultsSuite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestDefaultsSuite.swift; sourceTree = "<group>"; };
 		17D9D05D9C2EC08B225F1B12 /* EXIFPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EXIFPanelView.swift; sourceTree = "<group>"; };
 		17F34F88195C88B923E3957D /* MaskImageGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaskImageGeneratorTests.swift; sourceTree = "<group>"; };
 		18170BE18D454880341C63B9 /* ContentViewModelDevelopExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewModelDevelopExport.swift; sourceTree = "<group>"; };
@@ -812,6 +814,7 @@
 				5058226A381F811C89EA08E5 /* SidebarViewModelPhotoActionTests.swift */,
 				96DEE2D077B3AA50C4FF7474 /* SubjectMaskGeneratorTests.swift */,
 				1F0AB35DF7B72D28764D10A0 /* SuperResolutionModelCatalogTests.swift */,
+				16A3AEDF542BB6E821D9D333 /* TestDefaultsSuite.swift */,
 				99E2DFFBCF2DF969FDB6A710 /* TiledInferenceRunnerTests.swift */,
 				4EA61ACAA658B1A722E8CC3C /* ToneCurveTests.swift */,
 				0E880C4BC939C20D4D2F5BCE /* UpscaleExporterTests.swift */,
@@ -1240,6 +1243,7 @@
 				63518FBD2E2A5D2A8420C9A7 /* SidebarViewModelPhotoActionTests.swift in Sources */,
 				4E8E226EF27C871D9A8568ED /* SubjectMaskGeneratorTests.swift in Sources */,
 				CD3FD57C1002536E3960BD4D /* SuperResolutionModelCatalogTests.swift in Sources */,
+				D99A972F4C7E01B15CFEEA39 /* TestDefaultsSuite.swift in Sources */,
 				1747A0F368BE64D2BBBCDDFB /* TiledInferenceRunnerTests.swift in Sources */,
 				2018365C1CFA3AE4BE84A424 /* ToneCurveTests.swift in Sources */,
 				64286B75346FA9C83BB5A492 /* UpscaleExportViewModelTests.swift in Sources */,

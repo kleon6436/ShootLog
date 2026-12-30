@@ -129,7 +129,7 @@ struct ContentViewModelFolderNavigationTests {
         try writePNG(to: sibling.appendingPathComponent("b1.png"))
 
         // 実際の設定に触れないよう、許可の保存先はテストごとに分ける
-        let suiteName = "FolderNavigationTests-\(UUID().uuidString)"
+        let suiteName = TestDefaultsSuite.name("FolderNavigationTests")
         let store = FolderTreeAccessStore(defaults: try #require(UserDefaults(suiteName: suiteName)))
         let scope = StubTreeAccessScope()
         scope.onStop = { [weak content] in
