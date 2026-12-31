@@ -36,10 +36,10 @@ struct SidebarModeView: View {
             if let toast = vm.toastMessage {
                 ToastView(message: toast)
                     .padding(.bottom, toastBottomInset)
-                    .transition(.opacity)
+                    .transition(.toast)
             }
         }
-        .animation(.easeInOut(duration: 0.25), value: vm.toastMessage)
+        .animation(.snappy(duration: 0.3), value: vm.toastMessage)
         .onAppear(perform: restoreColumnVisibility)
         .onChange(of: columnVisibility) { _, newValue in
             storedColumnVisibility = vm.syncColumnVisibility(SidebarViewModel.ColumnVisibilityState(newValue))
@@ -120,7 +120,8 @@ struct SidebarModeView: View {
             photos: vm.displayedPhotos,
             selection: $vm.selectedPhoto,
             contextMenuActions: photoContextMenuActions,
-            fileAttributesSnapshots: vm.content.fileAttributesSnapshots
+            fileAttributesSnapshots: vm.content.fileAttributesSnapshots,
+            onOpen: { _ in vm.currentModeID = "fullscreen" }
         )
             .overlay {
                 // フィルタで0件になった場合と区別するため、絞り込み前の photos で判定する
@@ -200,8 +201,10 @@ struct SidebarModeView: View {
         .background(Color.viewerCanvas)
         // 編集ツールバーはビューア下端の中央。右下だと写真の右下隅と重なりやすく、
         // 中央下は macOS 標準のフローティングコントロール（写真.app等）と同じ置き方になる
+        // トリミング中は出さない。同じ位置にトリミングの「キャンセル / 適用」が出るため、
+        // 重ねると適用ボタンがツールバーの下に隠れて押せなくなる
         .overlay(alignment: .bottom) {
-            if vm.selectedPhoto != nil {
+            if vm.selectedPhoto != nil, !vm.isCropMode {
                 EditorToolbarView(
                     editInfo: vm.currentEditInfo,
                     isCropMode: vm.isCropMode,
@@ -247,30 +250,8 @@ struct SidebarModeView: View {
                 max: vm.inspectorTab == .develop ? 420 : 400
             )
         }
-        // ウィンドウタイトル＝開いている写真ソース、サブタイトル＝その枚数。
         // NavigationSplitView では詳細側に付けたタイトルがウィンドウタイトルになる
-        .navigationTitle(Text(verbatim: windowTitle))
-        .navigationSubtitle(windowSubtitle)
-    }
-
-    // MARK: - ウィンドウタイトル
-
-    private var windowTitle: String {
-        switch vm.content.currentPhotoSource {
-        case .folder(let url):
-            url.lastPathComponent
-        case .photosLibrary:
-            String(localized: "toolbar.title.photosLibrary")
-        case nil:
-            // アプリ名は固有名詞のためローカライズ対象にしない
-            "ShootLog"
-        }
-    }
-
-    // 写真ソース未選択のときはサブタイトルを出さない（「0枚」を見せても情報にならない）
-    private var windowSubtitle: Text {
-        guard vm.content.currentPhotoSource != nil else { return Text(verbatim: "") }
-        return Text("toolbar.subtitle.photoCount \(vm.photos.count)")
+        .photoSourceWindowTitle(source: vm.content.currentPhotoSource, photoCount: vm.photos.count)
     }
 
     // VoiceOver では「3 / 12」のスラッシュが意味を成さないため、位置と総数を文章で読み上げる。

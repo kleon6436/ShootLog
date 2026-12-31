@@ -39,9 +39,9 @@ struct ShootLogApp: App {
         }
         .modelContainer(sharedModelContainer)
         // sidebar モードは標準ツールバーを使うため .hiddenTitleBar は指定しない
-        // （.hiddenTitleBar はツールバー領域自体を潰すため）。タイトル文字の非表示と、
-        // fullscreen/slideshow モードでのタイトルバー透過は WindowChromeConfigurator が担当する
-        .windowToolbarStyle(.unified(showsTitle: false))
+        // （.hiddenTitleBar はツールバー領域自体を潰すため）。タイトル（開いている写真ソースと枚数）は
+        // ツールバーに表示し、タイトルバーの透過は WindowChromeConfigurator が担当する
+        .windowToolbarStyle(.unified)
         .commands {
             CommandGroup(replacing: .newItem) {}
             // 「ファイル」メニューに「フォルダを開く…」を追加する

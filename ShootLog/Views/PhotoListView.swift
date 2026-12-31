@@ -25,6 +25,8 @@ struct PhotoListView: View {
     let contextMenuActions: PhotoContextMenuActions
     // フォルダスキャン時の属性スナップショット。サムネイルのディスクキャッシュキー算出で再利用する
     var fileAttributesSnapshots: [URL: FileAttributesSnapshot] = [:]
+    // ダブルクリックで写真を大きく開く（写真.app・Finder と同じ「ダブルクリック＝開く」）
+    var onOpen: (Photo) -> Void = { _ in }
 
     // minimum/maximum のみ指定し、閾値は意図的にハードコードしない（LazyVGridのadaptive挙動に一任）
     // セル間隔(10) < 外周padding(Spacing.xLarge=12)で階層をつくる
@@ -38,10 +40,13 @@ struct PhotoListView: View {
                         photo: photo,
                         isSelected: selection?.id == photo.id,
                         snapshot: fileAttributesSnapshots[photo.fileURL],
-                        actions: contextMenuActions
-                    ) {
-                        selection = photo
-                    }
+                        actions: contextMenuActions,
+                        onSelect: { selection = photo },
+                        onOpen: {
+                            selection = photo
+                            onOpen(photo)
+                        }
+                    )
                 }
             }
             .padding(Spacing.xLarge)
@@ -57,32 +62,50 @@ private struct PhotoGridCell: View {
     let snapshot: FileAttributesSnapshot?
     let actions: PhotoContextMenuActions
     let onSelect: () -> Void
+    let onOpen: () -> Void
     @State private var vm = PhotoThumbnailViewModel()
     @State private var isHovering = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    // セルの縦横比。写真の向きに関わらず全セルを同じ形に揃える
+    private static let cellAspectRatio: CGFloat = 3 / 2
+    // 選択リングの太さと、画像との間に空けるギャップ
+    private static let selectionRingWidth: CGFloat = 2.5
+    private static let selectionRingGap: CGFloat = 2
 
     private var availability: PhotoActionAvailability {
         PhotoActionAvailability(photo: photo, hasExternalApps: !actions.externalApps.isEmpty)
     }
 
     var body: some View {
-        thumbnailView
-            .frame(maxWidth: .infinity)
-            .aspectRatio(3 / 2, contentMode: .fit)
+        // 画像自身の縦横比でセルの高さが変わらないよう、枠（Color.clear）で形を決めてから画像を重ねる。
+        // 画像に直接 aspectRatio(.fit) を掛けると、縦位置の写真だけセルが縦長になり列が不揃いになる
+        Color.clear
+            .aspectRatio(Self.cellAspectRatio, contentMode: .fit)
+            .overlay { thumbnailView }
+            .animation(.easeOut(duration: 0.2), value: vm.thumbnail != nil)
             .clipShape(RoundedRectangle(cornerRadius: CornerRadius.thumbnail))
+            .overlay {
+                // 暗い写真が暗い背景に溶けないよう、ごく薄い輪郭を内側に引く
+                RoundedRectangle(cornerRadius: CornerRadius.thumbnail)
+                    .strokeBorder(Color.cardBorder, lineWidth: 0.5)
+            }
             .overlay(alignment: .bottomTrailing) {
                 if photo.isFavorite {
                     favoriteBadge
+                        .transition(.scale(scale: 0.5).combined(with: .opacity))
                 }
             }
+            .animation(.snappy(duration: 0.2), value: photo.isFavorite)
             .overlay {
-                // 選択リングは画像の外側に2ptのギャップを空けて同心円状に描く（Listの選択ハイライトの代替）
+                // 選択リングは画像の外側にギャップを空けて同心に描く（Listの選択ハイライトの代替）
                 if isSelected {
-                    RoundedRectangle(cornerRadius: CornerRadius.thumbnail + 2)
-                        .strokeBorder(Color.accentColor, lineWidth: 2)
-                        .padding(-2)
+                    RoundedRectangle(cornerRadius: CornerRadius.thumbnail + Self.selectionRingGap + Self.selectionRingWidth)
+                        .strokeBorder(Color.accentColor, lineWidth: Self.selectionRingWidth)
+                        .padding(-(Self.selectionRingGap + Self.selectionRingWidth))
                 }
             }
-            .scaleEffect(isHovering ? 1.03 : 1)
+            .scaleEffect(isHovering && !reduceMotion ? 1.02 : 1)
             // .elevation(.card)相当のシャドウをホバー時のみ適用する（選択変更では動かさないためisHoveringにだけ紐付ける）
             .shadow(
                 color: isHovering ? Elevation.card.color : .clear,
@@ -94,12 +117,16 @@ private struct PhotoGridCell: View {
             .onHover { isHovering = $0 }
             .contentShape(Rectangle())
             .onTapGesture { onSelect() } // Listの暗黙選択動作の代替
+            // 1回目のクリックで選択を待たせないよう、ダブルクリックは同時認識にする
+            .simultaneousGesture(TapGesture(count: 2).onEnded { onOpen() })
             // メニュー項目自体は対象写真を選択してから実行するため、ここでは選択を先取りしない
             // （メニューを開いただけで選択が動くのを避ける）
             .contextMenu { contextMenuItems }
             .help(photo.displayFileName) // キャプション行を廃止したため、ファイル名はツールチップで提供する
             .accessibilityLabel(accessibilityLabelText)
             .accessibilityAddTraits(.isButton)
+            // タップ系のジェスチャーが2つあるため、VoiceOver などの既定アクションは「選択」と明示する
+            .accessibilityAction { onSelect() }
             .task { await vm.load(photo: photo, snapshot: snapshot) }
     }
 
@@ -181,10 +208,17 @@ private struct PhotoGridCell: View {
                 .resizable()
                 .interpolation(.high)
                 .aspectRatio(contentMode: .fill)
+                .transition(.opacity)
         } else {
+            // 読み込み中はスピナーを並べず、静かなプレースホルダーにする（数百枚のセルで一斉に回ると騒がしい）
             Rectangle()
-                .fill(Color.secondary.opacity(0.2))
-                .overlay { ProgressView().scaleEffect(0.5) }
+                .fill(.quaternary)
+                .overlay {
+                    Image(systemName: "photo")
+                        .font(.title3)
+                        .foregroundStyle(.quaternary)
+                        .accessibilityHidden(true)
+                }
         }
     }
 }

@@ -35,8 +35,16 @@ struct HistogramView: View {
         }
         .frame(maxWidth: .infinity)
         .frame(height: height)
+        // 加算合成（plusLighter）の山は暗い面の上でしか見えないため、ライト外観でも暗い井戸に描く。
+        // 警告ラベルの前景をこの面に合わせるため、中身だけダーク外観として解決させる
+        // （背景より先に指定し、HistogramWell 自体は実際の外観で解決させる）
+        .environment(\.colorScheme, .dark)
+        .background(Color.histogramWell)
         .clipShape(RoundedRectangle(cornerRadius: CornerRadius.card))
-        .contentCard(padding: 0)
+        .overlay {
+            RoundedRectangle(cornerRadius: CornerRadius.card)
+                .strokeBorder(Color.cardBorder, lineWidth: 0.5)
+        }
         .accessibilityLabel("develop.histogram")
         .accessibilityHidden(data == nil)
     }

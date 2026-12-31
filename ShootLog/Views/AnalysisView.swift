@@ -21,9 +21,11 @@ struct AnalysisView: View {
                 filterBar
             }
             Divider()
+            // ページごとに中身の高さが違っても、ヘッダーとタブの位置が動かないよう残りの高さを埋める
             contentArea
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .frame(width: 680, height: 560)
+        .frame(width: 720, height: 580)
         // シート表示後にEXIFの一括取得・AI分類が完了するため、取得状況の変化で集計を作り直す。
         // AI分類は1枚ずつ結果が届くので、短く待ってまとめて再集計する（連続した変化では前の待機がキャンセルされる）
         .task(id: vm.dataSignature) {
@@ -55,7 +57,10 @@ struct AnalysisView: View {
                     .foregroundStyle(.secondary)
             }
             .buttonStyle(.plain)
+            .help("common.close")
             .accessibilityLabel("common.close")
+            // シートは Esc で閉じられるのが macOS の慣例
+            .keyboardShortcut(.cancelAction)
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 16)
@@ -213,6 +218,10 @@ struct AnalysisView: View {
         let isOverlay = vm.showFavoritesOverlay
         let maxCount  = data.map(\.count).max() ?? 1
         let yMax      = maxCount + max(2, Int(Double(maxCount) * 0.2))
+        // 項目が少なければ横書きのまま読める。多いときだけ縦に倒して重なりを避ける
+        let labelCount = Set(data.map(\.label)).count
+        let labelOrientation: AxisValueLabelOrientation =
+            labelCount <= Self.horizontalLabelLimit ? .horizontal : .verticalReversed
 
         return Chart(data) { dp in
             BarMark(
@@ -251,7 +260,7 @@ struct AnalysisView: View {
         .chartXAxis {
             AxisMarks { value in
                 AxisTick()
-                AxisValueLabel(orientation: .verticalReversed) {
+                AxisValueLabel(orientation: labelOrientation) {
                     if let label = value.as(String.self),
                        let category = AISubjectCategory(rawValue: label) {
                         Text(category.displayName)
@@ -263,12 +272,16 @@ struct AnalysisView: View {
                 }
             }
         }
-        .frame(height: 320)
+        .frame(maxHeight: .infinity)
+        .frame(minHeight: 280)
     }
+
+    // X軸ラベルを横書きのまま並べる項目数の上限
+    private static let horizontalLabelLimit = 10
 
     // MARK: - セッションエリア
 
-    // 固定680×560のシートに4セクションを収めるためスクロールさせる
+    // 固定サイズのシートに4セクションを収めるためスクロールさせる
     private var sessionArea: some View {
         let favoritesCount = vm.sessionFavorites.count
         let isFavoritesEmpty = favoritesCount == 0

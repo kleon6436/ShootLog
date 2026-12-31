@@ -20,7 +20,11 @@ struct InspectorTabContainer: View {
 
             switch sidebarViewModel.inspectorTab {
             case .exif:
-                EXIFPanelView(photo: photo, onToggleTag: onToggleTag)
+                EXIFPanelView(
+                    photo: photo,
+                    onToggleTag: onToggleTag,
+                    onToggleFavorite: { sidebarViewModel.toggleFavorite() }
+                )
             case .develop:
                 if photo != nil {
                     DevelopPanelView(

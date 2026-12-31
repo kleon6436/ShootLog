@@ -161,9 +161,11 @@ private struct HUDButtonBody: View {
 //   OnViewerCanvas           … ビューア背景上の主要テキスト/アイコン色
 //   OnViewerCanvasSecondary  … 同・副次/減光要素
 //   CropMask                 … トリミング範囲外を覆うマスク。ライトでは背景が明るい分だけ薄くする
+//   CropFrame                … トリミングの枠・ガイド・ハンドル。写真の上に載るため両外観とも明色
 //   CardShadow               … Elevation.card のドロップシャドウ色。ライト背景では影を弱める
 //   HUDHoverHighlight        … HUDボタンのホバーハイライト。ライトでは暗く、ダークでは明るく乗せる
 //   CardFill / CardBorder    … コンテンツ層カード（contentCard）の塗りと 0.5pt 輪郭。外観別に濃度を持つ
+//   HistogramWell            … ヒストグラムを描く暗い面。加算合成の山が見えるよう、ライト外観でも暗くする
 //   OnAccent                 … アクセント色で塗り潰したボタン・チップの上に置く前景色（両外観とも白）。
 //                              .borderedProminent と同じ考え方で、塗り側がアクセントのときだけ使う
 //
@@ -190,6 +192,197 @@ extension View {
                 RoundedRectangle(cornerRadius: CornerRadius.card)
                     .strokeBorder(Color.cardBorder, lineWidth: 0.5)
             }
+    }
+}
+
+// MARK: - シートの見出し
+//
+// 書き出し系シートの先頭に置く見出し。記号のタイル＋タイトル＋補足の3点で、
+// macOS のシート（共有・書き出し・プリント）と同じ「何をするシートか」を最初に示す構成にする。
+
+struct SheetHeader: View {
+    let title: LocalizedStringKey
+    var subtitle: LocalizedStringKey?
+    let systemImage: String
+
+    private static let tileSize: CGFloat = 36
+
+    var body: some View {
+        HStack(spacing: Spacing.xLarge) {
+            RoundedRectangle(cornerRadius: CornerRadius.medium)
+                .fill(.tint.opacity(0.15))
+                .frame(width: Self.tileSize, height: Self.tileSize)
+                .overlay {
+                    Image(systemName: systemImage)
+                        .font(.title3)
+                        .foregroundStyle(.tint)
+                }
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.headline)
+                if let subtitle {
+                    Text(subtitle)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
+// 書き出し完了の表示。成功の記号・見出し・保存先のパスを1つのカードにまとめる
+struct ExportResultRow: View {
+    let title: LocalizedStringKey
+    let url: URL
+
+    var body: some View {
+        HStack(alignment: .top, spacing: Spacing.large) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.title2)
+                .foregroundStyle(Color.statusPositive)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.body.weight(.medium))
+                Text(verbatim: url.path)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                    .truncationMode(.middle)
+                    .textSelection(.enabled)
+            }
+            Spacer(minLength: 0)
+        }
+        .contentCard()
+    }
+}
+
+// 書き出し失敗の表示。ExportResultRow と同じ形で、記号と色だけを変える
+struct ExportFailureRow: View {
+    let title: LocalizedStringKey
+    let message: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: Spacing.large) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .font(.title2)
+                .foregroundStyle(Color.statusCritical)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.body.weight(.medium))
+                Text(verbatim: message)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .textSelection(.enabled)
+            }
+            Spacer(minLength: 0)
+        }
+        .contentCard()
+    }
+}
+
+// シート内の設定行をまとめるカード。Form(.grouped) はシート内で独自の余白を持ち、
+// カードの端が見出し・ボタン列より内側へずれるため、行の並びと区切り線を自前で組む。
+// 行は LabeledContent（ラベル左・コントロール右）で書く
+struct FormCard<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Group(subviews: content) { subviews in
+                ForEach(Array(subviews.enumerated()), id: \.offset) { index, subview in
+                    if index > 0 {
+                        Divider().padding(.leading, Spacing.xLarge)
+                    }
+                    subview
+                        .padding(.horizontal, Spacing.xLarge)
+                        .padding(.vertical, Spacing.medium)
+                        .frame(maxWidth: .infinity, minHeight: Self.minRowHeight, alignment: .leading)
+                }
+            }
+        }
+        .labeledContentStyle(FormCardRowStyle())
+        .contentCard(padding: 0)
+    }
+
+    private static var minRowHeight: CGFloat { 38 }
+}
+
+private struct FormCardRowStyle: LabeledContentStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: Spacing.xLarge) {
+            configuration.label
+            Spacer(minLength: Spacing.xLarge)
+            configuration.content
+        }
+    }
+}
+
+// MARK: - 折り返しレイアウト
+//
+// チップ（タグ・カテゴリ）を内容の幅のまま左から並べ、入りきらなければ次の行へ送る。
+// LazyVGrid(.adaptive) は列幅が均等になるため、長い名前のチップが「構図…」のように切れる。
+
+struct FlowLayout: Layout {
+    var spacing: CGFloat = Spacing.small
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let rows = arrange(subviews: subviews, maxWidth: proposal.width ?? .infinity)
+        let width = rows.map(\.width).max() ?? 0
+        let height = rows.map(\.height).reduce(0, +) + spacing * CGFloat(max(0, rows.count - 1))
+        return CGSize(width: width, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for row in arrange(subviews: subviews, maxWidth: bounds.width) {
+            var x = bounds.minX
+            for index in row.indices {
+                let size = subviews[index].sizeThatFits(.unspecified)
+                // 1つで行幅を超えるチップは行幅に収めて省略表示させる
+                let width = min(size.width, bounds.width)
+                subviews[index].place(
+                    at: CGPoint(x: x, y: y + (row.height - size.height) / 2),
+                    proposal: ProposedViewSize(width: width, height: size.height)
+                )
+                x += width + spacing
+            }
+            y += row.height + spacing
+        }
+    }
+
+    private struct Row {
+        var indices: [Int] = []
+        var width: CGFloat = 0
+        var height: CGFloat = 0
+    }
+
+    private func arrange(subviews: Subviews, maxWidth: CGFloat) -> [Row] {
+        var rows: [Row] = []
+        var current = Row()
+        for index in subviews.indices {
+            let size = subviews[index].sizeThatFits(.unspecified)
+            let itemWidth = min(size.width, maxWidth)
+            let needed = current.indices.isEmpty ? itemWidth : current.width + spacing + itemWidth
+            if !current.indices.isEmpty, needed > maxWidth {
+                rows.append(current)
+                current = Row(indices: [index], width: itemWidth, height: size.height)
+            } else {
+                current.indices.append(index)
+                current.width = needed
+                current.height = max(current.height, size.height)
+            }
+        }
+        if !current.indices.isEmpty { rows.append(current) }
+        return rows
     }
 }
 

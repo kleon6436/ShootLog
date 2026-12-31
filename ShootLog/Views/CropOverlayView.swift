@@ -21,6 +21,9 @@ struct CropOverlayView: View {
         self.onCancel = onCancel
     }
 
+    // EditorToolbarView.bottomInset と同じ高さに置き、切り替わっても位置が跳ねないようにする
+    private static let actionBarBottomInset: CGFloat = 20
+
     var body: some View {
         GeometryReader { _ in
             let pixRect = vm.pixelRect(in: imageFrame)
@@ -36,9 +39,10 @@ struct CropOverlayView: View {
                 }
                 .allowsHitTesting(false)
 
-                // クロップ枠
+                // クロップ枠。枠・ガイド・ハンドルは写真の上に載るため、キャンバスの外観ではなく
+                // 写真に対して見える固定の明色（CropFrame）で描く。ライト外観の暗色だと暗い写真で消える
                 Rectangle()
-                    .strokeBorder(Color.onViewerCanvas, lineWidth: 1.5)
+                    .strokeBorder(Color.cropFrame, lineWidth: 1.5)
                     .frame(width: pixRect.width, height: pixRect.height)
                     .position(x: pixRect.midX, y: pixRect.midY)
                     .allowsHitTesting(false)
@@ -56,7 +60,7 @@ struct CropOverlayView: View {
                         p.addLine(to: CGPoint(x: pixRect.maxX, y: pixRect.minY + offset))
                     }
                 }
-                .stroke(Color.onViewerCanvas.opacity(0.3), lineWidth: 0.5)
+                .stroke(Color.cropFrame.opacity(0.4), lineWidth: 0.5)
                 .allowsHitTesting(false)
 
                 // コーナーハンドル（4 隅）
@@ -69,16 +73,22 @@ struct CropOverlayView: View {
                     )
                 }
 
-                // 適用 / キャンセルボタン
+                // 適用 / キャンセル。トリミング中は編集ツールバーの代わりに同じ位置（下端中央）へ出す
+                // 機能層のフローティングコントロールなのでガラスのボタンにする
                 VStack {
                     Spacer()
-                    HStack(spacing: 10) {
-                        Button("common.cancel") { onCancel() }
-                            .buttonStyle(CropActionButtonStyle(isPrimary: false))
-                        Button("crop.apply") { onApply(vm.normalizedRect) }
-                            .buttonStyle(CropActionButtonStyle(isPrimary: true))
+                    GlassEffectContainer {
+                        HStack(spacing: Spacing.medium) {
+                            Button("common.cancel") { onCancel() }
+                                .buttonStyle(.glass)
+                                .keyboardShortcut(.cancelAction)
+                            Button("crop.apply") { onApply(vm.normalizedRect) }
+                                .buttonStyle(.glassProminent)
+                                .keyboardShortcut(.defaultAction)
+                        }
+                        .controlSize(.large)
                     }
-                    .padding(.bottom, 20)
+                    .padding(.bottom, Self.actionBarBottomInset)
                 }
             }
         }
@@ -113,7 +123,7 @@ private struct CropHandleView: View {
         ZStack {
             Color.clear.frame(width: 36, height: 36)  // 大きいタップ領域
             RoundedRectangle(cornerRadius: 2)
-                .fill(Color.onViewerCanvas)
+                .fill(Color.cropFrame)
                 .frame(width: 12, height: 12)
                 .elevation(.card)
         }
@@ -155,27 +165,5 @@ private struct CropHandleView: View {
         case .bottomLeft:  "a11y.crop.handle.bottomLeft"
         case .bottomRight: "a11y.crop.handle.bottomRight"
         }
-    }
-}
-
-// MARK: - Crop Action Button Style
-
-private struct CropActionButtonStyle: ButtonStyle {
-    let isPrimary: Bool
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .foregroundStyle(Color.onViewerCanvas)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 6)
-            .background(backgroundColor(isPressed: configuration.isPressed))
-            .clipShape(RoundedRectangle(cornerRadius: 6))
-    }
-
-    private func backgroundColor(isPressed: Bool) -> Color {
-        if isPrimary {
-            return Color.accentColor.opacity(isPressed ? 0.8 : 1.0)
-        }
-        return Color.onViewerCanvas.opacity(isPressed ? 0.3 : 0.2)
     }
 }

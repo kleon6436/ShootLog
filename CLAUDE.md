@@ -239,6 +239,13 @@ Sigma fp Lのカラーモード検出は実機サンプルで十分に検証さ�
 - 写真ビューア（フルスクリーン・スライドショー・サイドバーモードの右ペイン）の背景は `Color.viewerCanvas` を使い、システム外観に追従させる。ライトでは中間グレー、ダークでは黒になる。ライトで純白を使わないのは、写真の白飛び・ハイライトを目視判定できなくなるため。
 - 最低OSが macOS 27.2 のため、Liquid Glass は `#available` で分岐せず常に使う（代替UIは持たない）。形状ごとの指定は `DesignSystem.swift` の `glass(cornerRadius:)` / `glassCapsule()` / `glassCircle()` ヘルパーにまとめる。
 - UIのレイアウトやインタラクションは `Docs/UI_モックアップ.html` とApple HIGを参照する。
+- ウィンドウタイトルはツールバーに表示する（`windowToolbarStyle(.unified)`）。タイトルは開いているフォルダ名（写真ライブラリはその名称、未選択時はアプリ名）、サブタイトルは写真の枚数で、3表示モード共通の `photoSourceWindowTitle(source:photoCount:)`（`ModeToolbarComponents.swift`）で付ける。
+- サムネイルは1回クリックで選択、ダブルクリックでフルスクリーン表示へ切り替える（`PhotoListView` の `onOpen`）。セルは写真の縦横に関わらず 3:2 に揃える。
+- 書き出し系シートは `SheetHeader`（記号タイル・タイトル・補足）→ `FormCard`（`LabeledContent` の設定行）→ 補足 → ボタン列の順で組み、左右端を揃える。完了・失敗は `ExportResultRow` / `ExportFailureRow` で示す。シート内で `Form(.grouped)` を使わない（独自の余白でカードの端が見出しからずれる）。
+- 幅に合わせて折り返すチップ列は `FlowLayout`（`DesignSystem.swift`）を使う。`LazyVGrid(.adaptive)` は列幅が固定になり、長い文言が切れる。
+- ヒストグラムは加算合成で描くため、ライト外観でも暗い面（`Color.histogramWell`）に載せる。
+- 星の記号は「写真をお気に入りに登録」専用にする。ツールバーの「お気に入りのみ表示」は絞り込みの記号（`line.3.horizontal.decrease.circle`）で示し、ONのときだけ塗り＋`Color.favoriteStar`にする。
+- トリミング中は編集ツールバーを隠し、同じ位置（ビューア下端中央）に「キャンセル / 適用」を出す（Esc / Return）。枠・ガイド・ハンドルは写真の上に載るため、外観に関わらず明色の `Color.cropFrame` で描く。
 
 ### 色の扱い
 

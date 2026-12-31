@@ -158,9 +158,9 @@ struct WhiteBalanceSection: View {
         var body: some View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
+                    // AdjustmentSlider と同じく、ラベルは primary（ライト外観での可読性）
                     Text(label)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
                     Spacer(minLength: Spacing.small)
                     if valueField {
                         TextField(
@@ -304,9 +304,12 @@ struct DevelopSectionCard<Content: View>: View {
                 isExpanded.toggle()
             } label: {
                 HStack(spacing: Spacing.small) {
-                    Image(systemName: isExpanded ? "chevron.down" : "chevron.right")
-                        .font(.caption2)
+                    // 記号を差し替えず1つの山形を回して、開閉の向きが連続して見えるようにする
+                    Image(systemName: "chevron.right")
+                        .font(.caption2.weight(.semibold))
                         .foregroundStyle(.secondary)
+                        .rotationEffect(.degrees(isExpanded ? 90 : 0))
+                        .frame(width: 10)
                     Text(title)
                         .font(.subheadline.weight(.semibold))
                     Spacer(minLength: Spacing.small)

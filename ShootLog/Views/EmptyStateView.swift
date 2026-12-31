@@ -1,3 +1,4 @@
+import AppKit
 import SwiftData
 import SwiftUI
 
@@ -16,25 +17,23 @@ struct EmptyStateView: View {
     private static let historyRowIconLeading: CGFloat = 12
     private static let historyRowIconSize: CGFloat = 30
     private static let historyRowContentGap: CGFloat = 12
+    private static let appIconSize: CGFloat = 96
 
     var body: some View {
         VStack(spacing: 0) {
             Spacer()
 
-            // メインの空状態UI（HIGのContentUnavailableView相当の構成）
-            VStack(spacing: 16) {
-                ZStack {
-                    Circle()
-                        .fill(.quaternary.opacity(0.4))
-                        .frame(width: 84, height: 84)
-                    Image(systemName: "folder.badge.plus")
-                        .font(.system(size: 40))
-                        .foregroundStyle(.secondary)
-                }
+            // メインの空状態UI。Xcode・写真.app のウェルカム画面と同じく、アプリのアイコンを主役に置く
+            VStack(spacing: 20) {
+                Image(nsImage: NSApplication.shared.applicationIconImage)
+                    .resizable()
+                    .interpolation(.high)
+                    .frame(width: Self.appIconSize, height: Self.appIconSize)
+                    .accessibilityHidden(true)
 
-                VStack(spacing: 8) {
+                VStack(spacing: 6) {
                     Text("empty.title")
-                        .font(.title2.weight(.bold))
+                        .font(.title.weight(.semibold))
                     Text("empty.subtitle")
                         .font(.body)
                         .foregroundStyle(.secondary)
@@ -43,26 +42,32 @@ struct EmptyStateView: View {
                 }
 
                 HStack(spacing: 12) {
-                    Button("empty.openFolder.button", action: onOpenFolder)
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.large)
-                        .accessibilityLabel("common.openFolder")
-                    Button("photosLibrary.openButton", action: onOpenPhotosLibrary)
-                        .buttonStyle(.bordered)
-                        .controlSize(.large)
-                        .accessibilityLabel("photosLibrary.openButton")
+                    Button(action: onOpenFolder) {
+                        Label("empty.openFolder.button", systemImage: "folder")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .keyboardShortcut(.defaultAction)
+                    .accessibilityLabel("common.openFolder")
+                    Button(action: onOpenPhotosLibrary) {
+                        Label("photosLibrary.openButton", systemImage: "photo.on.rectangle.angled")
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityLabel("photosLibrary.openButton")
                 }
+                .controlSize(.large)
+
+                Text("empty.supportedFormats")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
             }
 
             // フォルダ履歴リスト
             if !folderHistories.isEmpty {
-                Divider()
-                    .padding(.vertical, 20)
-
                 VStack(alignment: .leading, spacing: 8) {
                     Text("empty.recentFolders")
-                        .font(.caption.weight(.semibold))
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.secondary)
+                        .padding(.leading, Self.historyRowIconLeading)
 
                     VStack(spacing: 0) {
                         ForEach(Array(folderHistories.enumerated()), id: \.element.persistentModelID) { index, history in
@@ -73,9 +78,12 @@ struct EmptyStateView: View {
                             historyRow(history)
                         }
                     }
+                    // 行のホバー塗りがカードの角丸からはみ出さないよう切り抜く
+                    .clipShape(RoundedRectangle(cornerRadius: CornerRadius.card))
                     .contentCard(padding: 0)
                 }
                 .frame(width: 480)
+                .padding(.top, 36)
             }
 
             Spacer()
@@ -151,6 +159,8 @@ struct EmptyStateView: View {
         }
         .padding(.horizontal, Self.historyRowIconLeading)
         .frame(height: 52)
+        // ホバー中の行を薄く塗り、押せる行だと分かるようにする（Finder・設定のリスト行と同じ反応）
+        .background(isHovered ? AnyShapeStyle(.quaternary.opacity(0.5)) : AnyShapeStyle(.clear))
         .contentShape(Rectangle())
         .onHover { isHovering in
             hoveredHistoryID = isHovering ? history.persistentModelID : nil

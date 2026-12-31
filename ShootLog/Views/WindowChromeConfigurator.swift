@@ -3,7 +3,7 @@ import SwiftUI
 
 // ウィンドウの chrome（タイトルバー）を構成する AppKit ブリッジ。
 // 全表示モード（sidebar/fullscreen/slideshow）が標準 NSToolbar を使うため、
-// タイトル文字だけを隠しつつタイトルバー領域はサイドバー材質のフルハイト表示に統一する
+// タイトルバー領域はサイドバー材質のフルハイト表示に統一する
 // （「サイドバー表示中は信号機とサイドバートグルがサイドバー内、非表示時はツールバー左端」
 // という Xcode 同様の macOS 標準挙動がそのまま働く）。
 struct WindowChromeConfigurator: NSViewRepresentable {
@@ -80,9 +80,6 @@ struct WindowChromeConfigurator: NSViewRepresentable {
                 // 移動・リサイズを自動保存する。configuredWindow のガード内に置くことで、
                 // SwiftUIの再描画やlayout()のたびにフレームを再適用しない。
                 window.setFrameAutosaveName(WindowChromeConfigurator.frameAutosaveName)
-
-                // タイトル文字は非表示（ツールバーのみの Xcode 風の見た目）
-                window.titleVisibility = .hidden
 
                 // サイドバーの材質をタイトルバー領域まで伸ばす（Xcode/Finder と同じ
                 // フルハイトサイドバー）ため fullSizeContentView を維持する。

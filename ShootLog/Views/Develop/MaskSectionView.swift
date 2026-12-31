@@ -70,43 +70,54 @@ struct MaskSectionView: View {
         return id
     }
 
+    // 種別ごとのボタンを横に並べるとインスペクタの幅では文字が切れる（「線…」「放…」）ため、
+    // 追加操作は1つのプルダウンメニューにまとめ、種別名を省略せずに読めるようにする。
+    // AI マスク生成中は他種別の追加もブロックする。生成中に増えたレイヤーを
+    // `regenerateAIMask`（再生成・タップでの調整）が「AI 生成の成功」と誤判定する競合を防ぐ（レビュー指摘）。
     private var addButtons: some View {
-        VStack(alignment: .leading, spacing: Spacing.small) {
-            HStack(spacing: Spacing.small) {
-                Button("develop.mask.addLinearGradient", systemImage: "circle.lefthalf.striped.horizontal") {
-                    developViewModel.addLinearGradientMask()
+        HStack(spacing: Spacing.small) {
+            Menu {
+                Section {
+                    Button("develop.mask.addLinearGradient", systemImage: "circle.lefthalf.striped.horizontal") {
+                        developViewModel.addLinearGradientMask()
+                    }
+                    Button("develop.mask.addRadialGradient", systemImage: "circle.circle") {
+                        developViewModel.addRadialGradientMask()
+                    }
+                    Button("develop.mask.addLuminanceRange", systemImage: "circle.lefthalf.filled") {
+                        developViewModel.addLuminanceRangeMask()
+                    }
+                    Button("develop.mask.addBrush", systemImage: "paintbrush.pointed") {
+                        developViewModel.addBrushMask()
+                    }
                 }
-                Button("develop.mask.addRadialGradient", systemImage: "circle.circle") {
-                    developViewModel.addRadialGradientMask()
+                Section {
+                    Button("develop.mask.addForegroundSubject", systemImage: "person.and.background.dotted") {
+                        Task { await developViewModel.addAIMask(kind: .foregroundSubject) }
+                    }
+                    Button("develop.mask.addPerson", systemImage: "person.fill") {
+                        Task { await developViewModel.addAIMask(kind: .person) }
+                    }
+                } footer: {
+                    Text("develop.mask.addPerson.help")
                 }
-                Button("develop.mask.addLuminanceRange", systemImage: "circle.lefthalf.filled") {
-                    developViewModel.addLuminanceRangeMask()
-                }
-                Button("develop.mask.addBrush", systemImage: "paintbrush.pointed") {
-                    developViewModel.addBrushMask()
-                }
+            } label: {
+                Label("develop.mask.add", systemImage: "plus")
             }
-            // AI マスク生成中は他種別の追加もブロックする。生成中に増えたレイヤーを
-            // `regenerateAIMask`（再生成・タップでの調整）が「AI 生成の成功」と誤判定する競合を防ぐ
-            // （レビュー指摘）。
+            .menuStyle(.button)
+            .fixedSize()
             .disabled(developViewModel.isGeneratingAIMask)
 
-            HStack(spacing: Spacing.small) {
-                Button("develop.mask.addForegroundSubject", systemImage: "person.and.background.dotted") {
-                    Task { await developViewModel.addAIMask(kind: .foregroundSubject) }
-                }
-                Button("develop.mask.addPerson", systemImage: "person.fill") {
-                    Task { await developViewModel.addAIMask(kind: .person) }
-                }
-                .help("develop.mask.addPerson.help")
-
-                if developViewModel.isGeneratingAIMask {
-                    ProgressView()
-                        .controlSize(.small)
-                        .accessibilityLabel("develop.mask.ai.generating")
-                }
+            if developViewModel.isGeneratingAIMask {
+                ProgressView()
+                    .controlSize(.small)
+                    .accessibilityLabel("develop.mask.ai.generating")
+                Text("develop.mask.ai.generating")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
-            .disabled(developViewModel.isGeneratingAIMask)
+
+            Spacer(minLength: 0)
         }
         .disabled(!developViewModel.canEditMasks)
     }

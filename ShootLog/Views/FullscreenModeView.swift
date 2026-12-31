@@ -87,6 +87,7 @@ struct FullscreenModeView: View {
             return handleZoomKeyPress(press)
         }
         .toolbar { toolbarItems }
+        .photoSourceWindowTitle(source: vm.content.currentPhotoSource, photoCount: vm.photos.count)
     }
 
     // MARK: - 写真レイヤー（ズーム/パン/スワイプ）

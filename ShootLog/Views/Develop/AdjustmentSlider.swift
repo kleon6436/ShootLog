@@ -41,9 +41,10 @@ struct AdjustmentSlider: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack {
+                // ラベルは操作対象の名前なので primary にする（secondary はライト外観のカード上で読みにくい）。
+                // 変更の有無は右の値の色で示す
                 Text(label)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
                 Spacer(minLength: Spacing.small)
                 Button {
                     value = neutral

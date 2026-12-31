@@ -17,7 +17,7 @@ final class EXIFPanelViewModel {
     var fileNameText: String? { photo?.displayFileName }
     var cameraModelText: String? { photo?.cameraModel }
     var lensModelText: String? { photo?.lensModel }
-    var apertureText: String? { photo?.aperture.map { "f / " + Self.decimalText($0, fractionLength: 1) } }
+    var apertureText: String? { photo?.aperture.map(Self.apertureText(for:)) }
     var shutterSpeedText: String? { Self.shutterSpeedText(for: photo?.shutterSpeed) }
     var isoText: String? { photo?.iso.map { "\($0)" } }
     var focalLengthText: String? { photo?.focalLength.map { Self.decimalText($0, fractionLength: 0) + " mm" } }
@@ -96,6 +96,12 @@ final class EXIFPanelViewModel {
     }()
 
     // 小数点記号をロケールに追随させる。桁区切りは撮影値の表記として不自然なため付けない
+    // 絞り値は写真の慣例どおり "f/2.8"・"f/11" と書く（整数のときは小数を出さない）。
+    // インスペクタとフルスクリーンのキャプションで同じ書式を使う
+    static func apertureText(for value: Double) -> String {
+        "f/" + value.formatted(.number.precision(.fractionLength(0...1)).grouping(.never))
+    }
+
     private static func decimalText(_ value: Double, fractionLength: Int) -> String {
         value.formatted(.number.precision(.fractionLength(fractionLength)).grouping(.never))
     }

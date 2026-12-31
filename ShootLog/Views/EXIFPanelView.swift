@@ -8,6 +8,8 @@ struct EXIFPanelView: View {
     var photo: Photo?
     // 成功要因タグのトグル通知。書込自体はContentViewModel側のfunnelが担当する
     var onToggleTag: (SuccessTagCategory) -> Void = { _ in }
+    // お気に入りの切り替え通知。行の星をそのまま押せるようにする
+    var onToggleFavorite: () -> Void = {}
 
     var body: some View {
         let vm = EXIFPanelViewModel(photo: photo)
@@ -110,9 +112,16 @@ struct EXIFPanelView: View {
                     // 固定 accessibilityLabel を付けるとこの結合結果が上書きされ、カテゴリ名が読まれなくなるため付けない
                     .accessibilityElement(children: .combine)
             } header: {
-                Text("exif.label.aiSubject")
-            } footer: {
-                Text("exif.label.aiOnDevice")
+                // 補足はフッターに置くと次のセクション見出しと縦に並んで見出しが2つあるように見えるため、
+                // 見出し行の末尾へ小さく添える
+                HStack(alignment: .firstTextBaseline) {
+                    Text("exif.label.aiSubject")
+                    Spacer(minLength: Spacing.small)
+                    Label("exif.label.aiOnDevice", systemImage: "lock.shield")
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
+                        .lineLimit(1)
+                }
             }
         }
     }
@@ -124,6 +133,9 @@ struct EXIFPanelView: View {
                 LabeledContent("exif.label.qualityScore") {
                     EXIFScoreRing(overallScore: content.diagnosis.aestheticsScore)
                 }
+                // 診断の観点はスコアの補足なので、行のツールチップと読み上げのヒントで伝える
+                .help("exif.label.qualityDiagnosisAxes")
+                .accessibilityHint("exif.label.qualityDiagnosisAxes")
                 ForEach(content.insights) { insight in
                     Label {
                         Text(insight.messageKey)
@@ -140,8 +152,6 @@ struct EXIFPanelView: View {
                 }
             } header: {
                 Text("exif.label.qualityDiagnosis")
-            } footer: {
-                Text("exif.label.qualityDiagnosisAxes")
             }
         }
     }
@@ -150,12 +160,20 @@ struct EXIFPanelView: View {
     private func ratingSection(_ vm: EXIFPanelViewModel) -> some View {
         Section("exif.section.rating") {
             LabeledContent("exif.label.favorite") {
-                HStack(spacing: Spacing.xSmall) {
-                    Image(systemName: vm.isFavorite ? "star.fill" : "star")
-                        .foregroundStyle(vm.isFavorite ? Color.favoriteStar : Color.secondary)
-                    Text(vm.isFavorite ? "exif.favorite.registered" : "exif.favorite.unregistered")
-                        .foregroundStyle(vm.isFavorite ? .primary : .secondary)
+                // 状態の表示を兼ねたトグル。ビューア下端の星・右クリックメニューと同じ操作をここでも行える
+                Button(action: onToggleFavorite) {
+                    HStack(spacing: Spacing.xSmall) {
+                        Image(systemName: vm.isFavorite ? "star.fill" : "star")
+                            .foregroundStyle(vm.isFavorite ? Color.favoriteStar : Color.secondary)
+                            .contentTransition(.symbolEffect(.replace))
+                        Text(vm.isFavorite ? "exif.favorite.registered" : "exif.favorite.unregistered")
+                            .foregroundStyle(vm.isFavorite ? .primary : .secondary)
+                    }
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .help(vm.isFavorite ? "viewer.favorite.remove" : "viewer.favorite.add")
+                .accessibilityLabel(vm.isFavorite ? "viewer.favorite.remove" : "viewer.favorite.add")
             }
             VStack(alignment: .leading, spacing: Spacing.small) {
                 Text("exif.label.successTags")
@@ -239,10 +257,9 @@ private struct EXIFValueText: View {
 // 被写体カテゴリなど表示専用のチップ列
 private struct EXIFChipFlow: View {
     let categories: [AISubjectCategory]
-    private let columns = [GridItem(.adaptive(minimum: 70), spacing: Spacing.small)]
 
     var body: some View {
-        LazyVGrid(columns: columns, alignment: .leading, spacing: Spacing.small) {
+        FlowLayout {
             ForEach(categories, id: \.self) { category in
                 Text(category.displayName)
                     .font(.subheadline)
@@ -295,15 +312,14 @@ private struct EXIFScoreRing: View {
     }
 }
 
-// 成功要因タグの複数選択トグル。パネル幅が可変のため折り返しグリッドで配置する
+// 成功要因タグの複数選択トグル。パネル幅が可変のため折り返して配置する
 private struct EXIFSuccessTagPicker: View {
     let selectedTags: [SuccessTagCategory]
     let onToggle: (SuccessTagCategory) -> Void
 
-    private let columns = [GridItem(.adaptive(minimum: 60), spacing: Spacing.small)]
 
     var body: some View {
-        LazyVGrid(columns: columns, alignment: .leading, spacing: Spacing.small) {
+        FlowLayout {
             ForEach(SuccessTagCategory.allCases, id: \.self) { category in
                 let isSelected = selectedTags.contains(category)
                 Button {
@@ -312,9 +328,8 @@ private struct EXIFSuccessTagPicker: View {
                     Text(category.displayName)
                         .font(.subheadline)
                         .lineLimit(1)
-                        .frame(maxWidth: .infinity)
                         .padding(.vertical, Spacing.xSmall)
-                        .padding(.horizontal, Spacing.small)
+                        .padding(.horizontal, Spacing.large)
                         .background(isSelected ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(.quaternary))
                         .foregroundStyle(isSelected ? AnyShapeStyle(Color.onAccent) : AnyShapeStyle(.secondary))
                         .clipShape(Capsule())

@@ -20,7 +20,7 @@ struct SettingsView: View {
                     Label("settings.tab.acknowledgements", systemImage: "text.book.closed")
                 }
         }
-        // 高さは「一般」タブの5セクションがスクロールなしで収まる値に合わせる
+        // 高さは小さい画面でも収まる値に固定する。「一般」タブは5セクションあり、収まらない分はスクロールする
         .frame(width: 460, height: 600)
     }
 }

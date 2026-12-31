@@ -3,6 +3,43 @@ import SwiftUI
 // 全表示モード（sidebar/fullscreen/slideshow）の標準ツールバーで共有する部品群。
 // ForEachをツールバー式に直接書くと型検査がタイムアウトするため独立Viewへ切り出している
 
+// ウィンドウタイトル＝開いている写真ソース、サブタイトル＝その枚数。3モードで同じ表示にする
+// （Finder・写真.app と同じく、いま何を開いているかをツールバーで常に確認できる）
+struct PhotoSourceWindowTitle: ViewModifier {
+    let source: PhotoSourceKind?
+    let photoCount: Int
+
+    func body(content: Content) -> some View {
+        content
+            .navigationTitle(Text(verbatim: title))
+            .navigationSubtitle(subtitle)
+    }
+
+    private var title: String {
+        switch source {
+        case .folder(let url):
+            url.lastPathComponent
+        case .photosLibrary:
+            String(localized: "toolbar.title.photosLibrary")
+        case nil:
+            // アプリ名は固有名詞のためローカライズ対象にしない
+            "ShootLog"
+        }
+    }
+
+    // 写真ソース未選択のときはサブタイトルを出さない（「0枚」を見せても情報にならない）
+    private var subtitle: Text {
+        guard source != nil else { return Text(verbatim: "") }
+        return Text("toolbar.subtitle.photoCount \(photoCount)")
+    }
+}
+
+extension View {
+    func photoSourceWindowTitle(source: PhotoSourceKind?, photoCount: Int) -> some View {
+        modifier(PhotoSourceWindowTitle(source: source, photoCount: photoCount))
+    }
+}
+
 // ツールバー内の表示モード切替（セグメント）。モード一覧は呼び出し元のVM経由で渡す
 // （ViewModeRegistry.sharedへのアクセスはVM層に閉じ、View層からは直接参照しない）
 struct ModeTogglePicker: View {
@@ -52,9 +89,13 @@ struct FavoritesOnlyToggleButton: View {
 
     var body: some View {
         Button { showFavoritesOnly.toggle() } label: {
-            // ONのときだけ黄色にする。写真.app・Finderのタグと同じ「お気に入り＝黄色」の意味付けで、
-            // 絞り込みが効いていることを記号の形（star/star.fill）と色の二重で伝える
-            Image(systemName: showFavoritesOnly ? "star.fill" : "star")
+            // 星は「この写真をお気に入りに登録」（ビューアのHUD・情報パネル）専用にし、
+            // 一覧の絞り込みは絞り込みの記号で示す。同じ星が並ぶと登録と絞り込みを押し間違える。
+            // ONのときだけ塗り＋黄色にして、効いていることを形と色の二重で伝える
+            // （写真.app・Finderのタグと同じ「お気に入り＝黄色」）
+            Image(systemName: showFavoritesOnly
+                  ? "line.3.horizontal.decrease.circle.fill"
+                  : "line.3.horizontal.decrease.circle")
                 .foregroundStyle(showFavoritesOnly ? Color.favoriteStar : Color.primary)
         }
         .help("toolbar.favoritesOnly")

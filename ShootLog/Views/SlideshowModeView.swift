@@ -141,6 +141,7 @@ struct SlideshowModeView: View {
         .onKeyPress(.space)  { vm.togglePlayback(); return .handled }
         .onKeyPress(.escape) { vm.switchToSidebar(); return .handled }
         .toolbar { toolbarItems }
+        .photoSourceWindowTitle(source: vm.content.currentPhotoSource, photoCount: vm.photos.count)
     }
 
     // MARK: - Toolbar

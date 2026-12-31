@@ -22,24 +22,26 @@ struct IntegrationSettingsTab: View {
 
             Divider()
 
-            HStack(spacing: 8) {
-                Button {
-                    addCustomApp()
-                } label: {
-                    Image(systemName: "plus")
-                }
-                .buttonStyle(.borderless)
-                .help("integration.add")
-                .accessibilityLabel("integration.add")
-
+            // 説明を左、追加ボタンを右に置く。記号だけの小さな「+」は押しにくく意味も伝わりにくいため、
+            // 文言付きのボタンにする（パネルが開くので末尾に「…」を付ける）
+            HStack(spacing: Spacing.large) {
                 Text("integration.hint")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
 
-                Spacer()
+                Spacer(minLength: Spacing.large)
+
+                Button {
+                    addCustomApp()
+                } label: {
+                    Label("integration.add.button", systemImage: "plus")
+                }
+                .help("integration.add")
+                .accessibilityLabel("integration.add")
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
+            .padding(.horizontal, Spacing.xLarge)
+            .padding(.vertical, Spacing.large)
         }
         .onAppear { synchronizeBuiltInSettings() }
         .alert("common.error", isPresented: Binding(
@@ -92,6 +94,8 @@ struct IntegrationSettingsTab: View {
             }
             .labelsHidden()
             .toggleStyle(.switch)
+            // 「一般」タブ（Form）のスイッチと同じ大きさに揃える
+            .controlSize(.mini)
             .accessibilityLabel("a11y.integration.enable \(name)")
         }
         .padding(.vertical, 2)

@@ -167,10 +167,10 @@ struct ContentView: View {
             if vm.currentPhotoSource == nil, let toast = vm.toastMessage {
                 ToastView(message: toast)
                     .padding(.bottom, 20)
-                    .transition(.opacity)
+                    .transition(.toast)
             }
         }
-        .animation(.easeInOut(duration: 0.25), value: vm.toastMessage)
+        .animation(.snappy(duration: 0.3), value: vm.toastMessage)
         .onDrop(of: [.fileURL], isTargeted: $isDropTargeted) { providers in
             guard let provider = providers.first else { return false }
             Task { await vm.handleProviderDrop(provider: provider) }

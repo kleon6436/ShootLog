@@ -2959,13 +2959,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Try again"
+            "value" : "Try Again"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "やり直す"
+            "value" : "再試行"
           }
         }
       }
@@ -2976,7 +2976,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Export failed"
+            "value" : "Export Failed"
           }
         },
         "ja" : {
@@ -3010,7 +3010,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Export complete"
+            "value" : "Export Complete"
           }
         },
         "ja" : {
@@ -3078,7 +3078,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "JPEG quality"
+            "value" : "JPEG Quality"
           }
         },
         "ja" : {
@@ -3248,7 +3248,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Export edited photo"
+            "value" : "Export Edited Photo"
           }
         },
         "ja" : {
@@ -3582,19 +3582,36 @@
         }
       }
     },
+    "develop.mask.add" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Mask"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マスクを追加"
+          }
+        }
+      }
+    },
     "develop.mask.addBrush" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paint with Brush"
+            "value" : "Brush"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ブラシで描く"
+            "value" : "ブラシ"
           }
         }
       }
@@ -3605,13 +3622,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add Subject Mask"
+            "value" : "Subject (AI)"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "被写体マスクを追加"
+            "value" : "被写体（AI）"
           }
         }
       }
@@ -3622,13 +3639,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add Linear Gradient"
+            "value" : "Linear Gradient"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "線形グラデーションを追加"
+            "value" : "線形グラデーション"
           }
         }
       }
@@ -3639,13 +3656,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add Luminance Range"
+            "value" : "Luminance Range"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "輝度レンジを追加"
+            "value" : "輝度レンジ"
           }
         }
       }
@@ -3656,13 +3673,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add Person Mask"
+            "value" : "Person (AI)"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "人物マスクを追加"
+            "value" : "人物（AI）"
           }
         }
       }
@@ -3690,13 +3707,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add Radial Gradient"
+            "value" : "Radial Gradient"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "放射状グラデーションを追加"
+            "value" : "放射状グラデーション"
           }
         }
       }
@@ -4813,7 +4830,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "カラー"
+            "value" : "カラーミキサー"
           }
         }
       }
@@ -5711,13 +5728,30 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Drag a folder here, or choose one with the button below"
+            "value" : "Drag a folder here, or choose one below"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "フォルダをここにドラッグ、または下のボタンから選択"
+            "value" : "フォルダをここにドラッグするか、下のボタンから選択します"
+          }
+        }
+      }
+    },
+    "empty.supportedFormats" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supports RAW (NEF, DNG, ARW, CR3, RAF), JPEG, HEIC, TIFF, and PNG"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAW（NEF・DNG・ARW・CR3・RAF）、JPEG、HEIC、TIFF、PNG に対応"
           }
         }
       }
@@ -5727,13 +5761,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open a Folder"
+            "value" : "Open a Photo Folder"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "フォルダを開いてください"
+            "value" : "写真フォルダを開く"
           }
         }
       }
@@ -6733,18 +6767,35 @@
         }
       }
     },
-    "integration.hint" : {
+    "integration.add.button" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unchecked apps won’t appear in the toolbar menu."
+            "value" : "Add App…"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "チェックを外したアプリはツールバーのメニューに表示されません"
+            "value" : "アプリを追加…"
+          }
+        }
+      }
+    },
+    "integration.hint" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps that are turned off won’t appear in the toolbar menu."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オフにしたアプリはツールバーのメニューに表示されません"
           }
         }
       }
@@ -8706,18 +8757,19 @@
         }
       }
     },
-    "upscale.cropNotApplied.note" : {
+    "upscale.editsApplied.note" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Crop settings are not applied."
+            "value" : "Exports the image with rotation and crop applied. The original file is not changed."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "トリミング設定は反映されません"
+            "value" : "回転とトリミングを適用した画像を書き出します。元ファイルは変更されません。"
           }
         }
       }
@@ -8796,7 +8848,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retry"
+            "value" : "Try Again"
           }
         },
         "ja" : {
@@ -8830,7 +8882,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reveal in Finder"
+            "value" : "Show in Finder"
           }
         },
         "ja" : {
@@ -9109,23 +9161,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "4×"
-          }
-        }
-      }
-    },
-    "upscale.section.export" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export Settings"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "書き出し設定"
           }
         }
       }

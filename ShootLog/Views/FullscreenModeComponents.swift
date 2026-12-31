@@ -53,12 +53,12 @@ extension EXIFCaptionContent {
         guard let photo, photo.exifFetchedAt != nil else { return nil }
         let panelVM = EXIFPanelViewModel(photo: photo)
 
-        // アパーチャ・ISOはEXIFパネルの表示（ラベル併記前提の書式）と異なり、
-        // ラベル無しの短い書式（f/8, ISO 100）が必要なためここで組み立てる。
-        // シャッタースピード・焦点距離はEXIFパネルと同じ書式で問題ないため流用する
+        // ISOはEXIFパネルの表示（ラベル併記前提の書式）と異なり、
+        // ラベル無しの短い書式（ISO 100）が必要なためここで組み立てる。
+        // 絞り・シャッタースピード・焦点距離はEXIFパネルと同じ書式で問題ないため流用する
         var segments: [String] = []
-        if let aperture = photo.aperture {
-            segments.append("f/" + aperture.formatted(.number.precision(.fractionLength(1)).grouping(.never)))
+        if let apertureText = panelVM.apertureText {
+            segments.append(apertureText)
         }
         if let shutterSpeedText = panelVM.shutterSpeedText {
             segments.append(shutterSpeedText)
