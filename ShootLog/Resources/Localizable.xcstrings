@@ -51,16 +51,6 @@
         }
       }
     },
-    "a11y.analysis.favoriteRatio %@ %@ %@" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "a11y.analysis.favoriteRatio %1$@ %2$@ %3$@"
-          }
-        }
-      }
-    },
     "a11y.analysis.favoriteRatio %lld %lld %lld" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -128,16 +118,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ %2$@ %3$@"
-          }
-        }
-      }
-    },
-    "a11y.analysis.tagCount %@ %@" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "a11y.analysis.tagCount %1$@ %2$@"
           }
         }
       }
@@ -329,9 +309,6 @@
           }
         }
       }
-    },
-    "a11y.exif.qualityDiagnosis.score %@" : {
-
     },
     "a11y.exif.qualityDiagnosis.score %lld" : {
       "extractionState" : "manual",
@@ -867,16 +844,6 @@
         }
       }
     },
-    "a11y.viewer.position %@ %@" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "a11y.viewer.position %1$@ %2$@"
-          }
-        }
-      }
-    },
     "a11y.viewer.position %lld %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1408,16 +1375,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "EXIFデータがありません"
-          }
-        }
-      }
-    },
-    "analysis.exifProgress %@ %@" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "analysis.exifProgress %1$@ %2$@"
           }
         }
       }
@@ -2290,6 +2247,40 @@
         }
       }
     },
+    "contextMenu.history.open" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開く"
+          }
+        }
+      }
+    },
+    "contextMenu.history.remove" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from Recents"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "履歴から削除"
+          }
+        }
+      }
+    },
     "contextMenu.openWith" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2422,40 +2413,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "編集前後を切り替え"
-          }
-        }
-      }
-    },
-    "develop.beforeAfter.showAfter" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show After"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "編集後を表示"
-          }
-        }
-      }
-    },
-    "develop.beforeAfter.showBefore" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show Before"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "編集前を表示"
           }
         }
       }
@@ -3843,7 +3800,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aspect ratio"
+            "value" : "Aspect Ratio"
           }
         },
         "ja" : {
@@ -4319,7 +4276,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Color noise reduction"
+            "value" : "Color Noise Reduction"
           }
         },
         "ja" : {
@@ -4336,7 +4293,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Luminance noise reduction"
+            "value" : "Luminance Noise Reduction"
           }
         },
         "ja" : {
@@ -4654,7 +4611,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reset all"
+            "value" : "Reset All"
           }
         },
         "ja" : {
@@ -6112,23 +6069,6 @@
         }
       }
     },
-    "exif.label.aiCategory" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI Category"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI分類"
-          }
-        }
-      }
-    },
     "exif.label.aiOnDevice" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6617,16 +6557,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "プレビュー"
-          }
-        }
-      }
-    },
-    "H %@°  S %@%%" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "H %1$@°  S %2$@%%"
           }
         }
       }
@@ -7458,7 +7388,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quality setting changed"
+            "value" : "Quality Setting Changed"
           }
         },
         "ja" : {
@@ -7764,7 +7694,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clear filter"
+            "value" : "Clear Filter"
           }
         },
         "ja" : {
@@ -8617,7 +8547,6 @@
         }
       }
     },
-    "toolbar.subtitle.photoCount %@" : {},
     "toolbar.subtitle.photoCount %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9418,7 +9347,6 @@
         }
       }
     },
-    "viewer.zoom.fitPercent %@" : {},
     "viewer.zoom.fitPercent %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9436,7 +9364,6 @@
         }
       }
     },
-    "viewer.zoom.percent %@" : {},
     "viewer.zoom.percent %lld" : {
       "extractionState" : "manual",
       "localizations" : {

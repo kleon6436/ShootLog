@@ -133,6 +133,11 @@ struct EmptyStateView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("a11y.history.open \(history.displayName)")
+            // 削除ボタンはホバー中しか見えず（不透明度0の間は支援技術からも見えない）、
+            // VoiceOver・キーボード操作では届かないため、行のアクションとしても用意する
+            .accessibilityAction(named: Text("empty.history.delete.help")) {
+                onDeleteHistory(history)
+            }
 
             // シェブロンと削除ボタンは同じ末尾スロットを共有する（ホバーで置き換わって見える）。
             // 「開く」ボタンのlabel内に別のButtonを置くとmacOSでヒットテストが期待どおりに
@@ -164,6 +169,12 @@ struct EmptyStateView: View {
         .contentShape(Rectangle())
         .onHover { isHovering in
             hoveredHistoryID = isHovering ? history.persistentModelID : nil
+        }
+        // ホバーの「×」に気づかなくても、右クリックから同じ操作に届くようにする
+        .contextMenu {
+            Button("contextMenu.history.open") { onRestoreHistory(history) }
+            Divider()
+            Button("contextMenu.history.remove", role: .destructive) { onDeleteHistory(history) }
         }
     }
 }

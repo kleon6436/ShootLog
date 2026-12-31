@@ -93,7 +93,7 @@ private struct ColorWheelCanvas: View {
     }
 
     private var accessibilityValue: Text {
-        Text("H \(Int(component.hue))°  S \(Int(component.saturation))%")
+        Text(verbatim: "H \(Int(component.hue))°  S \(Int(component.saturation))%")
     }
 
     private func handle(center: CGPoint, radius: CGFloat) -> some View {
