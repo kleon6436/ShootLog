@@ -51,6 +51,16 @@
         }
       }
     },
+    "a11y.analysis.favoriteRatio %@ %@ %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "a11y.analysis.favoriteRatio %1$@ %2$@ %3$@"
+          }
+        }
+      }
+    },
     "a11y.analysis.favoriteRatio %lld %lld %lld" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -118,6 +128,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ %2$@ %3$@"
+          }
+        }
+      }
+    },
+    "a11y.analysis.tagCount %@ %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "a11y.analysis.tagCount %1$@ %2$@"
           }
         }
       }
@@ -309,6 +329,9 @@
           }
         }
       }
+    },
+    "a11y.exif.qualityDiagnosis.score %@" : {
+
     },
     "a11y.exif.qualityDiagnosis.score %lld" : {
       "extractionState" : "manual",
@@ -844,6 +867,16 @@
         }
       }
     },
+    "a11y.viewer.position %@ %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "a11y.viewer.position %1$@ %2$@"
+          }
+        }
+      }
+    },
     "a11y.viewer.position %lld %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1375,6 +1408,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "EXIFデータがありません"
+          }
+        }
+      }
+    },
+    "analysis.exifProgress %@ %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "analysis.exifProgress %1$@ %2$@"
           }
         }
       }
@@ -5631,7 +5674,6 @@
       }
     },
     "empty.history.delete.help" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8382,23 +8424,6 @@
         }
       }
     },
-    "toolbar.aiCategoryFilter.summary %@ %lld" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ · %2$lld"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ · %2$lld"
-          }
-        }
-      }
-    },
     "toolbar.aiCategoryFilter.reanalyzeFailed %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8424,6 +8449,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "解析できなかった%lld枚を再解析"
+          }
+        }
+      }
+    },
+    "toolbar.aiCategoryFilter.summary %@ %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld"
           }
         }
       }
@@ -8546,6 +8588,9 @@
           }
         }
       }
+    },
+    "toolbar.subtitle.photoCount %@" : {
+
     },
     "toolbar.subtitle.photoCount %lld" : {
       "extractionState" : "manual",
@@ -8671,6 +8716,7 @@
       }
     },
     "upscale.configuring.title" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -9129,6 +9175,7 @@
       }
     },
     "upscale.sizeLimit.exceeded" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -9347,6 +9394,9 @@
         }
       }
     },
+    "viewer.zoom.fitPercent %@" : {
+
+    },
     "viewer.zoom.fitPercent %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9363,6 +9413,9 @@
           }
         }
       }
+    },
+    "viewer.zoom.percent %@" : {
+
     },
     "viewer.zoom.percent %lld" : {
       "extractionState" : "manual",
